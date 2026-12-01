@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Booking | RoyalRide</title>
+  <title>Customer Reviews | RoyalRide</title>
   <style>
     :root {
       --bg: #0b0f14;
@@ -23,6 +23,7 @@
       color: var(--text);
     }
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
     .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
     header {
       position: sticky;
@@ -173,8 +174,8 @@
     .side-links .btn { width: 100%; margin-top: 10px; }
     .btn {
       display: inline-flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       padding: 12px 18px;
       border-radius: 999px;
       font-weight: 700;
@@ -187,7 +188,7 @@
     }
     .btn-secondary {
       background: rgba(79, 140, 255, .08);
-      border-color: rgba(79, 140, 255, .25);
+      border: 1px solid rgba(79, 140, 255, .25);
       color: var(--text);
     }
     .card {
@@ -196,14 +197,12 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
-    .page { padding: 32px 0; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .list { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 900px) { .list { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 760px) { .nav-links { display: none; } .nav-toggle { display: inline-flex; } }
     @media (max-width: 620px) { .list { grid-template-columns: 1fr; } }
     .tile { overflow: hidden; }
@@ -220,7 +219,7 @@
     }
     .price { font-size: 1.5rem; font-weight: 800; margin: 12px 0; }
     .card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .block { padding: 22px; }
+    .muted { color: var(--muted); }
     input, select, button {
       width: 100%;
       padding: 12px 14px;
@@ -241,7 +240,6 @@
       100% { opacity: 1; filter: invert(1) brightness(2.2); }
     }
     label { display: block; margin-top: 14px; font-weight: 600; }
-    .muted { color: var(--muted); }
     .success { color: var(--brand-2); font-weight: 700; min-height: 22px; }
     footer {
       border-top: 1px solid #16202c;
@@ -254,18 +252,19 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="index.html" class="brand">
-        <img src="New folder/logo.png" alt="RoyalRide SUV logo" class="brand-badge" />
+      <a href="../index.html" class="brand">
+        <img src="../logo.png" alt="RoyalRide SUV logo" class="brand-badge" />
       </a>
       <div class="nav-actions">
         <button type="button" class="btn btn-secondary back-btn" onclick="window.history.back()" aria-label="Go back">←</button>
         <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
       </div>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="fleet.html">Fleet</a>
+        <a href="../index.html">Home</a>
+        <a href="reviews.html">Customer Reviews</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
+        <a href="booking.html" class="btn btn-primary">Book now</a>
       </nav>
     </div>
   </header>
@@ -277,155 +276,89 @@
       <button class="side-nav-close" id="closeNav" aria-label="Close menu">×</button>
     </div>
     <nav class="side-links" aria-label="Mobile navigation">
-      <a href="index.html">Home</a>
-      <a href="fleet.html">Fleet</a>
+      <a href="../index.html">Home</a>
+      <a href="reviews.html">Customer Reviews</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="booking.html" class="btn btn-primary">Book now</a>
     </nav>
   </aside>
 
-  <main class="container page">
-    <h1>Select your car</h1>
-    <p class="muted">Choose the best ride for your trip and continue to booking.</p>
+  <main class="container">
+    <h1>Customer Reviews</h1>
+    <p class="muted">Real experiences from customers who travelled with RoyalRide.</p>
 
-    <section class="list" style="margin-top: 30px;">
-      <article class="card tile">
-        <img src="New folder/eco impact.jpg" alt="Eco Compact preview" />
-        <div class="tile-body">
-          <div class="badges">
-            <span class="badge">Automatic</span>
-            <span class="badge">5 seats</span>
-          </div>
-          <h3>Eco Compact</h3>
-          <p class="muted">Perfect for city runs and compact budget travel.</p>
-          <p class="price">₹30<span class="muted" style="font-size:16px; font-weight:500;"> / km</span></p>
-          <div class="card-actions">
-            <a href="compact.html" class="btn btn-secondary">Details</a>
-            <button class="btn btn-primary select-btn" data-car="Eco Compact">Select</button>
-          </div>
-        </div>
+    <section id="reviewGrid" class="list" style="margin-top: 30px;">
+      <article class="card" style="padding: 22px;">
+        <div class="badges"><span class="badge">★★★★★</span><span class="badge">Eco Compact</span></div>
+        <p>“The booking was quick, the car was clean, and the pickup process was very smooth. Perfect for my city trip.”</p>
+        <h3>Rahul Mehta</h3>
+        <p class="muted">Pune, Maharashtra</p>
       </article>
 
-      <article class="card tile">
-        <img src="New folder/seden.jpg" alt="City Sedan preview" />
-        <div class="tile-body">
-          <div class="badges">
-            <span class="badge">Automatic</span>
-            <span class="badge">5 seats</span>
-          </div>
-          <h3>City Sedan</h3>
-          <p class="muted">Comfortable and stylish for business and weekend travel.</p>
-          <p class="price">₹40<span class="muted" style="font-size:16px; font-weight:500;"> / km</span></p>
-          <div class="card-actions">
-            <a href="sedan.html" class="btn btn-secondary">Details</a>
-            <button class="btn btn-primary select-btn" data-car="City Sedan">Select</button>
-          </div>
-        </div>
+      <article class="card" style="padding: 22px;">
+        <div class="badges"><span class="badge">★★★★★</span><span class="badge">Adventure SUV</span></div>
+        <p>“We rented an SUV for a family road trip. The vehicle was comfortable, spacious, and maintained beautifully.”</p>
+        <h3>Anjali Sharma</h3>
+        <p class="muted">Mumbai, Maharashtra</p>
       </article>
 
-      <article class="card tile">
-        <img src="New folder/suv.jpg" alt="Adventure SUV preview" />
-        <div class="tile-body">
-          <div class="badges">
-            <span class="badge">AWD</span>
-            <span class="badge">7 seats</span>
-          </div>
-          <h3>Adventure SUV</h3>
-          <p class="muted">Large, capable, and ideal for family road trips.</p>
-          <p class="price">₹70<span class="muted" style="font-size:16px; font-weight:500;"> / km</span></p>
-          <div class="card-actions">
-            <a href="suv.html" class="btn btn-secondary">Details</a>
-            <button class="btn btn-primary select-btn" data-car="Adventure SUV">Select</button>
-          </div>
-        </div>
+      <article class="card" style="padding: 22px;">
+        <div class="badges"><span class="badge">★★★★☆</span><span class="badge">City Sedan</span></div>
+        <p>“Excellent service and friendly support. The sedan was stylish and very comfortable for my business travel.”</p>
+        <h3>Arjun Patel</h3>
+        <p class="muted">Nashik, Maharashtra</p>
       </article>
 
-      <article class="card tile">
-        <img src="New folder/swift.jpg" alt="Maruti Suzuki Swift preview" />
-        <div class="tile-body">
-          <div class="badges">
-            <span class="badge">Manual</span>
-            <span class="badge">5 seats</span>
-          </div>
-          <h3>Maruti Suzuki Swift</h3>
-          <p class="muted">Fuel-efficient and easy for city commutes and quick trips.</p>
-          <p class="price">₹30<span class="muted" style="font-size:16px; font-weight:500;"> / km</span></p>
-          <div class="card-actions">
-            <button class="btn btn-secondary" type="button">Details</button>
-            <button class="btn btn-primary select-btn" data-car="Maruti Suzuki Swift">Select</button>
-          </div>
-        </div>
+      <article class="card" style="padding: 22px;">
+        <div class="badges"><span class="badge">★★★★★</span><span class="badge">Hyundai Creta</span></div>
+        <p>“Great value and a premium driving experience. RoyalRide made our weekend getaway completely hassle-free.”</p>
+        <h3>Priya Deshmukh</h3>
+        <p class="muted">Nagpur, Maharashtra</p>
       </article>
 
-      <article class="card tile">
-        <img src="New folder/creta.jpg" alt="Hyundai Creta preview" />
-        <div class="tile-body">
-          <div class="badges">
-            <span class="badge">Automatic</span>
-            <span class="badge">5 seats</span>
-          </div>
-          <h3>Hyundai Creta</h3>
-          <p class="muted">Modern comfort with a premium cabin and roomy feel.</p>
-          <p class="price">₹50<span class="muted" style="font-size:16px; font-weight:500;"> / km</span></p>
-          <div class="card-actions">
-            <button class="btn btn-secondary" type="button">Details</button>
-            <button class="btn btn-primary select-btn" data-car="Hyundai Creta">Select</button>
-          </div>
-        </div>
+      <article class="card" style="padding: 22px;">
+        <div class="badges"><span class="badge">★★★★★</span><span class="badge">Maruti Swift</span></div>
+        <p>“The car was fuel-efficient and easy to drive. Pickup was on time and the team answered every question.”</p>
+        <h3>Kunal Joshi</h3>
+        <p class="muted">Kolhapur, Maharashtra</p>
       </article>
 
-      <article class="card tile">
-        <img src="New folder/scorpio.jpg" alt="Mahindra Scorpio preview" />
-        <div class="tile-body">
-          <div class="badges">
-            <span class="badge">Automatic</span>
-            <span class="badge">7 seats</span>
-          </div>
-          <h3>Mahindra Scorpio</h3>
-          <p class="muted">Strong road presence and excellent comfort for longer drives.</p>
-          <p class="price">₹60<span class="muted" style="font-size:16px; font-weight:500;"> / km</span></p>
-          <div class="card-actions">
-            <button class="btn btn-secondary" type="button">Details</button>
-            <button class="btn btn-primary select-btn" data-car="Mahindra Scorpio">Select</button>
-          </div>
-        </div>
+      <article class="card" style="padding: 22px;">
+        <div class="badges"><span class="badge">★★★★★</span><span class="badge">Mahindra Scorpio</span></div>
+        <p>“We travelled with friends and had plenty of space. The Scorpio handled the long route without any trouble.”</p>
+        <h3>Neha Kulkarni</h3>
+        <p class="muted">Aurangabad, Maharashtra</p>
       </article>
     </section>
 
-    <section class="card block" style="margin-top: 32px;">
-      <h3>Booking details</h3>
-      <form id="bookingForm">
-        <label for="car">Selected car</label>
-        <select id="car">
+    <section class="card" style="margin-top: 32px; padding: 22px;">
+      <h3>Share your experience</h3>
+      <form id="reviewForm">
+        <label for="reviewName">Name</label>
+        <input id="reviewName" type="text" placeholder="Enter your name" required />
+
+        <label for="reviewCar">Vehicle</label>
+        <select id="reviewCar">
           <option>Eco Compact</option>
           <option>City Sedan</option>
           <option>Adventure SUV</option>
-          <option>Maruti Suzuki Swift</option>
+          <option>Maruti Swift</option>
           <option>Hyundai Creta</option>
           <option>Mahindra Scorpio</option>
         </select>
 
-        <label for="name">Name</label>
-        <input id="name" type="text" placeholder="Enter your full name" />
-
-        <label for="phone">Phone number</label>
-        <input id="phone" type="tel" placeholder="+91 98765 43210" />
-
-        <label for="driverAge">Driver age</label>
-        <select id="driverAge">
-          <option value="25-28">25 - 28</option>
-          <option value="29-33">29 - 33</option>
-          <option value="34-40">34 - 40</option>
+        <label for="reviewRating">Rating</label>
+        <select id="reviewRating">
+          <option value="★★★★★">5 stars</option>
+          <option value="★★★★☆">4 stars</option>
+          <option value="★★★☆☆">3 stars</option>
         </select>
 
-        <label for="pickupDate">Start date</label>
-        <input id="pickupDate" type="date" min="" />
+        <label for="reviewText">Your review</label>
+        <input id="reviewText" type="text" placeholder="Tell us about your experience" required />
 
-        <label for="dropoffDate">End date</label>
-        <input id="dropoffDate" type="date" min="" />
-
-        <button class="btn btn-primary" type="submit" style="margin-top:20px;">Confirm booking</button>
+        <button class="btn btn-primary" type="submit" style="margin-top:20px;">Submit review</button>
         <p id="status" class="success" aria-live="polite"></p>
       </form>
     </section>
@@ -456,44 +389,30 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const today = new Date();
-    const formatDate = (date) => {
-      const offset = date.getTimezoneOffset();
-      const localDate = new Date(date.getTime() - offset * 60000);
-      return localDate.toISOString().split('T')[0];
-    };
-    const todayString = formatDate(today);
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewGrid = document.getElementById('reviewGrid');
 
-    const pickupDateInput = document.getElementById('pickupDate');
-    const dropoffDateInput = document.getElementById('dropoffDate');
-    pickupDateInput.min = todayString;
-    dropoffDateInput.min = todayString;
-
-    pickupDateInput.addEventListener('change', () => {
-      dropoffDateInput.min = pickupDateInput.value || todayString;
-      if (dropoffDateInput.value && dropoffDateInput.value < pickupDateInput.value) {
-        dropoffDateInput.value = pickupDateInput.value;
-      }
-    });
-
-    const carSelect = document.getElementById('car');
-    const form = document.getElementById('bookingForm');
-
-    document.querySelectorAll('.select-btn').forEach((button) => {
-      button.addEventListener('click', () => {
-        const selected = button.getAttribute('data-car');
-        carSelect.value = selected;
-        document.getElementById('status').textContent = `${selected} selected. Please complete the booking form below.`;
-      });
-    });
-
-    form.addEventListener('submit', function (event) {
+    reviewForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      const car = carSelect.value;
-      const name = document.getElementById('name').value || 'customer';
-      const phone = document.getElementById('phone').value || 'your contact number';
-      const driverAge = document.getElementById('driverAge').value;
-      document.getElementById('status').textContent = `Your ${car} booking request has been received for ${name}. Our team will contact you at ${phone} shortly. Driver age range: ${driverAge}.`;
+
+      const name = document.getElementById('reviewName').value.trim();
+      const car = document.getElementById('reviewCar').value;
+      const rating = document.getElementById('reviewRating').value;
+      const text = document.getElementById('reviewText').value.trim();
+
+      const review = document.createElement('article');
+      review.className = 'card';
+      review.style.padding = '22px';
+      review.innerHTML = `
+        <div class="badges"><span class="badge">${rating}</span><span class="badge">${car}</span></div>
+        <p>“${text}”</p>
+        <h3>${name}</h3>
+        <p class="muted">RoyalRide customer</p>
+      `;
+
+      reviewGrid.prepend(review);
+      document.getElementById('status').textContent = 'Thank you! Your review has been added.';
+      reviewForm.reset();
     });
   </script>
 </body>

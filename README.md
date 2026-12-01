@@ -26,13 +26,13 @@ The website focuses on delivering a smooth browsing experience through an elegan
 | Page | Description |
 |---|---|
 | `index.html` | Homepage |
-| `about.html` | About Royal Ride |
-| `fleet.html` | Available vehicle categories |
-| `booking.html` | Vehicle selection and booking request |
-| `compact.html` | Eco Compact details |
-| `sedan.html` | City Sedan details |
-| `suv.html` | Adventure SUV details |
-| `contact.html` | Contact information |
+| `home/about.html` | About Royal Ride |
+| `home/booking.html` | Vehicle selection and booking request |
+| `home/reviews.html` | Customer reviews |
+| `home/contact.html` | Contact information |
+| `cars/eco compact/compact.html` | Eco Compact details |
+| `cars/seden/sedan.html` | City Sedan details |
+| `cars/suv/suv.html` | Adventure SUV details |
 
 ## 🚀 Getting Started
 
